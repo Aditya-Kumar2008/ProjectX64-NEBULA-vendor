@@ -20,6 +20,11 @@ Each device branch is a full, unmodified-layout `vendor_a` tree at the repositor
 - 48 arm64 JNI symlinks restored, vendor `abilist32` removed, `ro.zygote=zygote64`
 - Fixed ownership + SELinux labels
 
+
+## Clean pure-64 tree note
+
+Unused empty stock placeholder directories under `lib/` (`mediacas`, `vndk`, `egl`, `hw`, `soundfx`, `mediadrm`, `camera/components`) are removed from the `ruan`/`dizi` branches. `lib/rfsa/adsp/` (Hexagon DSP skels/models) and `lib/camera/` (camera tuning .bin data) are kept — required for camera/audio/NPU and not ARM userspace code. All Android ARM libraries remain only in `lib64/`. Rebuilding `vendor.img` from the cleaned tree is functionally identical to the released image (sha256 may differ due to the removed empty dirs).
+
 ## Metadata
 
 Git does not store extended attributes or ownership. `metadata/ruan_xattrs.tsv` and `metadata/dizi_xattrs.tsv` (on `main`) list type, mode, uid, gid, `security.selinux` label, path and link target for every entry.
