@@ -1,0 +1,4 @@
+on boot
+    start wfdservice64
+    start sigmahal64
+    start sigmahal_aidl
